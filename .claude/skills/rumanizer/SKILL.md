@@ -7,6 +7,7 @@ metadata:
   tags: [writing, editing, humanize, anti-ai-slop, voice, prose, text]
   category: creative
 version: 1.0.0
+license: Complete terms in LICENSE.txt
 ---
 # Навык: Очистка текста от ИИ-штампов (Rumanizer)
 
