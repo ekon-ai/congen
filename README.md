@@ -68,7 +68,17 @@ claude mcp add gigachat \
   -- npx -y @theyahia/gigachat-mcp
 ```
 
-Then set the environment variable for the MCP server (Claude Code project-level MCP config at `~/.claude.json`):
+Pass the credentials and CA bundle as environment variables using `--env` flags:
+
+```bash
+claude mcp add gigachat \
+  --transport stdio \
+  --env GIGACHAT_AUTH_KEY=<your_base64_key> \
+  --env NODE_EXTRA_CA_CERTS=/etc/ssl/certs/ca-certificates.crt \
+  -- npx -y @theyahia/gigachat-mcp
+```
+
+This writes the MCP entry into `~/.claude.json` under your project. The resulting config looks like:
 
 ```json
 {
@@ -80,7 +90,8 @@ Then set the environment variable for the MCP server (Claude Code project-level 
           "command": "npx",
           "args": ["-y", "@theyahia/gigachat-mcp"],
           "env": {
-            "GIGACHAT_AUTH_KEY": "<your_base64_key>"
+            "GIGACHAT_AUTH_KEY": "<your_base64_key>",
+            "NODE_EXTRA_CA_CERTS": "/etc/ssl/certs/ca-certificates.crt"
           }
         }
       }
@@ -89,7 +100,9 @@ Then set the environment variable for the MCP server (Claude Code project-level 
 }
 ```
 
-> **TLS note:** GigaChat endpoints use Sberbank's self-signed certificate. The pipeline passes `--insecure` to `curl`. You can alternatively install the [Russian Trusted Root CA](intent/Russian_Trusted_Root_CA.cer) into your system trust store to avoid this.
+`NODE_EXTRA_CA_CERTS` tells the Node.js MCP process to trust the system CA bundle, which must include the Russian trusted root certificates (see TLS note below).
+
+> **TLS note:** GigaChat endpoints (`ngw.devices.sberbank.ru`, `gigachat.devices.sberbank.ru`) use a certificate chain rooted in the Russian National CA. Install the Russian trusted root certificates into your system trust store following the official guide at **[gosuslugi.ru/landing/crt](https://www.gosuslugi.ru/landing/crt)**. The pipeline falls back to `--insecure` for `curl` calls, but the MCP server (Node.js) needs `NODE_EXTRA_CA_CERTS` to point at the updated CA bundle for TLS to succeed without that flag.
 
 ### 3. Install Python dependencies
 

@@ -68,7 +68,17 @@ claude mcp add gigachat \
   -- npx -y @theyahia/gigachat-mcp
 ```
 
-Затем добавьте переменную окружения в конфиг Claude Code (`~/.claude.json`):
+Передайте учётные данные и путь к CA-бандлу через флаги `--env`:
+
+```bash
+claude mcp add gigachat \
+  --transport stdio \
+  --env GIGACHAT_AUTH_KEY=<ваш_base64_ключ> \
+  --env NODE_EXTRA_CA_CERTS=/etc/ssl/certs/ca-certificates.crt \
+  -- npx -y @theyahia/gigachat-mcp
+```
+
+Команда записывает конфиг MCP в `~/.claude.json` для вашего проекта. Итоговый блок выглядит так:
 
 ```json
 {
@@ -80,7 +90,8 @@ claude mcp add gigachat \
           "command": "npx",
           "args": ["-y", "@theyahia/gigachat-mcp"],
           "env": {
-            "GIGACHAT_AUTH_KEY": "<ваш_base64_ключ>"
+            "GIGACHAT_AUTH_KEY": "<ваш_base64_ключ>",
+            "NODE_EXTRA_CA_CERTS": "/etc/ssl/certs/ca-certificates.crt"
           }
         }
       }
@@ -89,7 +100,9 @@ claude mcp add gigachat \
 }
 ```
 
-> **Про TLS:** GigaChat использует сертификат Сбербанка. Скрипты передают `--insecure` в `curl`. Альтернативно — установите [Российский доверенный корневой сертификат](intent/Russian_Trusted_Root_CA.cer) в системное хранилище.
+`NODE_EXTRA_CA_CERTS` указывает Node.js-процессу MCP-сервера, где искать CA-бандл, в который должны входить российские доверенные корневые сертификаты (см. примечание про TLS ниже).
+
+> **Про TLS:** Эндпоинты GigaChat (`ngw.devices.sberbank.ru`, `gigachat.devices.sberbank.ru`) используют цепочку сертификатов, подписанную российским Национальным УЦ. Установите российские доверенные корневые сертификаты в системное хранилище по инструкции на **[gosuslugi.ru/landing/crt](https://www.gosuslugi.ru/landing/crt)**. Скрипты загрузки изображений используют `--insecure` для `curl`, но MCP-сервер (Node.js) требует `NODE_EXTRA_CA_CERTS` для корректной проверки TLS без этого флага.
 
 ### 3. Установить Python-зависимости
 
