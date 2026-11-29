@@ -4,6 +4,7 @@ version: 1.0.0
 description: Downloads a GigaChat-generated image to posts/ directory and records the filename in the social-content JSON. Auto-activates immediately after mcp__gigachat__generate_image returns a result containing <img src="UUID">.
 trigger: Automatically activate immediately after mcp__gigachat__generate_image tool returns a result containing <img src="...">, without waiting for the user to ask.
 allowed-tools: Bash(python3 *), Bash(mkdir *), Bash(curl *), Bash(file *), Bash(source *), Read, Edit
+license: Complete terms in LICENSE.txt
 ---
 
 ## Purpose
