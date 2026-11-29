@@ -3,6 +3,7 @@ name: eq-to-social
 description: Превращает одну статью, новость или короткий пост в JSON для Telegram, Dzen и ВКонтакте. Используй только для подготовки текста. Не выполняет валидацию — для этого есть content-validator.
 version: 1.0.0
 allowed-tools: Read, Write, Edit, Skill, Agent, mcp__gigachat__generate_image
+license: Complete terms in LICENSE.txt
 ---
 
 # EQ News to Social
