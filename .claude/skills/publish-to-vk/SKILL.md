@@ -8,6 +8,7 @@ disable-model-invocation: true
 allowed-tools:
   - Read
   - Bash
+license: Complete terms in LICENSE.txt
 ---
 
 # publish-to-vk
