@@ -1,0 +1,20 @@
+# Credentials — never commit
+.env
+
+# Runtime logs
+logs/
+
+# Generated content — entirely local, not tracked
+posts/*
+!posts/.gitkeep
+
+# Python cache
+__pycache__/
+*.pyc
+.python-version
+
+# OS / editor
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
